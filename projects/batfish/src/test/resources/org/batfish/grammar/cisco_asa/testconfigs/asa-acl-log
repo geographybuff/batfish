@@ -1,0 +1,26 @@
+! This is an ASA device.
+ASA Version 9.12(4)
+!
+hostname asa-acl-log
+!
+! Each deny line covers its own host, so a dropped line makes SSH to that host permitted.
+access-list ACL_LOG extended deny tcp any host 10.0.1.1 eq ssh log emergencies
+access-list ACL_LOG extended deny tcp any host 10.0.1.2 eq ssh log alerts
+access-list ACL_LOG extended deny tcp any host 10.0.1.3 eq ssh log critical
+access-list ACL_LOG extended deny tcp any host 10.0.1.4 eq ssh log errors
+access-list ACL_LOG extended deny tcp any host 10.0.1.5 eq ssh log warnings
+access-list ACL_LOG extended deny tcp any host 10.0.1.6 eq ssh log notifications
+access-list ACL_LOG extended deny tcp any host 10.0.1.7 eq ssh log informational
+access-list ACL_LOG extended deny tcp any host 10.0.1.8 eq ssh log debugging
+access-list ACL_LOG extended deny tcp any host 10.0.1.9 eq ssh log informational interval 300
+access-list ACL_LOG extended deny tcp any host 10.0.1.10 eq ssh log interval 300
+access-list ACL_LOG extended permit ip any any
+!
+! Forms without a severity keyword.
+access-list ACL_LOG_NUMERIC extended deny tcp any host 10.0.1.1 eq ssh log
+access-list ACL_LOG_NUMERIC extended deny tcp any host 10.0.1.2 eq ssh log 4
+access-list ACL_LOG_NUMERIC extended deny tcp any host 10.0.1.3 eq ssh log 4 interval 300
+access-list ACL_LOG_NUMERIC extended deny tcp any host 10.0.1.4 eq ssh log default
+access-list ACL_LOG_NUMERIC extended deny tcp any host 10.0.1.5 eq ssh log disable
+access-list ACL_LOG_NUMERIC extended permit ip any any
+!
